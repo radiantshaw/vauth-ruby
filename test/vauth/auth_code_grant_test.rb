@@ -8,8 +8,9 @@ require "vauth/identity_token"
 describe ::Vauth::AuthCodeGrant do
   subject { ::Vauth::AuthCodeGrant.new(client, code) }
 
-  let(:client) { ::Vauth::Client.new(client_id, client_secret, token_uri) }
+  let(:client) { ::Vauth::Client.new(client_id, client_secret, authorization_uri, token_uri) }
   let(:code) { "code-for-auth-code-grant" }
+  let(:authorization_uri) { "https://oauth2-server.com/auth" }
   let(:token_uri) { "https://oauth2-server.com/auth/token" }
   let(:client_id) { "oauth2-server-given-client-id" }
   let(:client_secret) { "oauth2-server-given-client-secret" }
@@ -32,7 +33,7 @@ describe ::Vauth::AuthCodeGrant do
           client_secret: client_secret,
           scope: "openid",
           code: code,
-        }
+        },
       ])
 
       ::Net::HTTP.stub :post_form, net_http_mock do

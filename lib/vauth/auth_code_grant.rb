@@ -26,7 +26,7 @@ module Vauth
           client_secret: client.secret,
           scope: "openid",
           code: code,
-        }).body
+        }).body,
       )
     end
   end
