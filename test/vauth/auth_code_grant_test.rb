@@ -1,0 +1,49 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "vauth/client"
+require "vauth/auth_code_grant"
+require "vauth/identity_token"
+
+describe ::Vauth::AuthCodeGrant do
+  subject { ::Vauth::AuthCodeGrant.new(client, code) }
+
+  let(:client) { ::Vauth::Client.new(client_id, client_secret, token_uri) }
+  let(:code) { "code-for-auth-code-grant" }
+  let(:token_uri) { "https://oauth2-server.com/auth/token" }
+  let(:client_id) { "oauth2-server-given-client-id" }
+  let(:client_secret) { "oauth2-server-given-client-secret" }
+  let(:identity_token) { subject.identity_token }
+
+  describe "#identity_token" do
+    it "returns the Identity Token with the issuer and the subject" do
+      response_mock = Minitest::Mock.new
+      response_mock.expect(:body, JSON.dump({
+        id_token: JWT.encode({
+          iss: "issuer-from-identity-token",
+          sub: "subject-from-identity-token",
+        }, nil, "none"),
+      }))
+      net_http_mock = Minitest::Mock.new
+      net_http_mock.expect(:call, response_mock, [
+        URI(token_uri),
+        {
+          client_id: client_id,
+          client_secret: client_secret,
+          scope: "openid",
+          code: code,
+        }
+      ])
+
+      ::Net::HTTP.stub :post_form, net_http_mock do
+        _(identity_token).must_be_kind_of ::Vauth::IdentityToken
+
+        _(identity_token.issuer).must_equal "issuer-from-identity-token"
+        _(identity_token.subject).must_equal "subject-from-identity-token"
+      end
+
+      net_http_mock.verify
+      response_mock.verify
+    end
+  end
+end
