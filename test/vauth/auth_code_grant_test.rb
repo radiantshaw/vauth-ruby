@@ -4,17 +4,37 @@ require "test_helper"
 require "vauth/client"
 require "vauth/auth_code_grant"
 require "vauth/identity_token"
+require "vauth/authorization_request"
 
 describe ::Vauth::AuthCodeGrant do
-  subject { ::Vauth::AuthCodeGrant.new(client, code) }
+  subject { ::Vauth::AuthCodeGrant.new(request, code, state) }
 
+  let(:request) { ::Vauth::AuthorizationRequest.new(client) }
   let(:client) { ::Vauth::Client.new(client_id, client_secret, authorization_uri, token_uri) }
   let(:code) { "code-for-auth-code-grant" }
+  let(:state) { request.state }
+
   let(:authorization_uri) { "https://oauth2-server.com/auth" }
   let(:token_uri) { "https://oauth2-server.com/auth/token" }
   let(:client_id) { "oauth2-server-given-client-id" }
   let(:client_secret) { "oauth2-server-given-client-secret" }
   let(:identity_token) { subject.identity_token }
+
+  describe ".new" do
+    it "doesn't throw an error when state is valid" do
+      request = ::Vauth::AuthorizationRequest.new(client)
+      received_state = request.state
+
+      _ { ::Vauth::AuthCodeGrant.new(request, code, received_state) }.must_be_silent
+    end
+
+    it "raises an error when the state is mismatched" do
+      request = ::Vauth::AuthorizationRequest.new(client)
+      received_state = "abc123"
+
+      _ { ::Vauth::AuthCodeGrant.new(request, code, received_state) }.must_raise ::Vauth::StateMismatchError
+    end
+  end
 
   describe "#identity_token" do
     it "returns the Identity Token with the issuer and the subject" do

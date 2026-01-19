@@ -4,9 +4,12 @@ require "uri"
 
 module Vauth
   class AuthorizationRequest # :nodoc:
-    def initialize(client)
+    def initialize(client, state = nil)
       @client = client
+      @state = state
     end
+
+    attr_reader :client
 
     def url(redirect_to:)
       auth_uri = URI(client.authorization_uri)
@@ -21,10 +24,8 @@ module Vauth
       String(auth_uri)
     end
 
-    def state; end
-
-    private
-
-    attr_reader :client
+    def state
+      @state ||= SecureRandom.hex(16)
+    end
   end
 end
