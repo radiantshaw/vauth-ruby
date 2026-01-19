@@ -2,7 +2,6 @@
 
 require "json"
 require "net/http"
-require "vauth/identity_token"
 
 module Vauth
   class AuthorizationCodeGrant # :nodoc:

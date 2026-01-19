@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 require "test_helper"
-require "jwt"
-
-require "vauth/identity_token"
 
 describe ::Vauth::IdentityToken do
   let(:id_token_jwt) do
