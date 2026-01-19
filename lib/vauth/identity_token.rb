@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "jwt"
+
 module Vauth
   class IdentityToken # :nodoc:
     def initialize(jwt_id_token)

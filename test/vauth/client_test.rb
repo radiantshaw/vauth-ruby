@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 require "test_helper"
-require "uri"
-
-require "vauth/client"
 
 describe ::Vauth::Client do
   subject do

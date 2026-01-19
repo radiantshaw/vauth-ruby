@@ -1,10 +1,6 @@
 # frozen_string_literal: true
 
 require "test_helper"
-require "vauth/client"
-require "vauth/authorization_code_grant"
-require "vauth/identity_token"
-require "vauth/authorization_request"
 
 describe ::Vauth::AuthorizationCodeGrant do
   subject { ::Vauth::AuthorizationCodeGrant.new(request, code, state) }
