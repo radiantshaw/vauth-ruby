@@ -5,10 +5,12 @@ require "net/http"
 require "vauth/identity_token"
 
 module Vauth
-  class AuthCodeGrant # :nodoc:
-    def initialize(client, code)
-      @client = client
+  class AuthorizationCodeGrant # :nodoc:
+    def initialize(request, code, state)
+      @request = request
       @code = code
+
+      verify_state!(request.state, state)
     end
 
     def identity_token
@@ -17,7 +19,11 @@ module Vauth
 
     private
 
-    attr_reader :client, :code
+    attr_reader :request, :code
+
+    def client
+      request.client
+    end
 
     def parsed_response
       @parsed_response = JSON.parse(
@@ -26,8 +32,12 @@ module Vauth
           client_secret: client.secret,
           scope: "openid",
           code: code,
-        }).body
+        }).body,
       )
+    end
+
+    def verify_state!(sent, received)
+      raise ::Vauth::StateMismatchError, "Cannot grant access due to state mismatch!" unless sent == received
     end
   end
 end

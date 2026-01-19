@@ -10,8 +10,15 @@ describe ::Vauth::Client do
     ::Vauth::Client.new(
       "oauth2-server-given-client-id",
       "oauth2-server-given-client-secret",
-      "https://oauth2-server.com/token"
+      "https://oauth2-server.com/auth",
+      "https://oauth2-server.com/token",
     )
+  end
+
+  describe "#authorization_uri" do
+    it "returns the passed Authorization URI" do
+      _(subject.authorization_uri).must_equal URI("https://oauth2-server.com/auth")
+    end
   end
 
   describe "#token_uri" do

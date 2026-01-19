@@ -3,6 +3,5 @@
 require_relative "vauth/version"
 
 module Vauth
-  class Error < StandardError; end
-  # Your code goes here...
+  class StateMismatchError < StandardError; end
 end
