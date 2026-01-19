@@ -15,6 +15,12 @@ describe ::Vauth::Client do
     )
   end
 
+  describe "#authorization_uri" do
+    it "returns the passed Authorization URI" do
+      _(subject.authorization_uri).must_equal URI("https://oauth2-server.com/auth")
+    end
+  end
+
   describe "#token_uri" do
     it "returns the passed Token URI" do
       _(subject.token_uri).must_equal URI("https://oauth2-server.com/token")

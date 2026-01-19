@@ -12,8 +12,7 @@ module Vauth
     attr_reader :client
 
     def url(redirect_to:)
-      auth_uri = URI(client.authorization_uri)
-      auth_uri.query = URI.encode_www_form([
+      authorization_uri.query = URI.encode_www_form([
         %w[response_type code],
         ["client_id", client.id],
         ["redirect_uri", redirect_to],
@@ -21,11 +20,17 @@ module Vauth
         ["state", state],
       ])
 
-      String(auth_uri)
+      String(authorization_uri)
     end
 
     def state
       @state ||= SecureRandom.hex(16)
+    end
+
+    private
+
+    def authorization_uri
+      @authorization_uri ||= client.authorization_uri
     end
   end
 end
