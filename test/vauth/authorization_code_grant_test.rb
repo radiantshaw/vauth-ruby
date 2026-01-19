@@ -2,12 +2,12 @@
 
 require "test_helper"
 require "vauth/client"
-require "vauth/auth_code_grant"
+require "vauth/authorization_code_grant"
 require "vauth/identity_token"
 require "vauth/authorization_request"
 
-describe ::Vauth::AuthCodeGrant do
-  subject { ::Vauth::AuthCodeGrant.new(request, code, state) }
+describe ::Vauth::AuthorizationCodeGrant do
+  subject { ::Vauth::AuthorizationCodeGrant.new(request, code, state) }
 
   let(:request) { ::Vauth::AuthorizationRequest.new(client) }
   let(:client) { ::Vauth::Client.new(client_id, client_secret, authorization_uri, token_uri) }
@@ -25,14 +25,14 @@ describe ::Vauth::AuthCodeGrant do
       request = ::Vauth::AuthorizationRequest.new(client)
       received_state = request.state
 
-      _ { ::Vauth::AuthCodeGrant.new(request, code, received_state) }.must_be_silent
+      _ { ::Vauth::AuthorizationCodeGrant.new(request, code, received_state) }.must_be_silent
     end
 
     it "raises an error when the state is mismatched" do
       request = ::Vauth::AuthorizationRequest.new(client)
       received_state = "abc123"
 
-      _ { ::Vauth::AuthCodeGrant.new(request, code, received_state) }.must_raise ::Vauth::StateMismatchError
+      _ { ::Vauth::AuthorizationCodeGrant.new(request, code, received_state) }.must_raise ::Vauth::StateMismatchError
     end
   end
 

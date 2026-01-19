@@ -5,7 +5,7 @@ require "net/http"
 require "vauth/identity_token"
 
 module Vauth
-  class AuthCodeGrant # :nodoc:
+  class AuthorizationCodeGrant # :nodoc:
     def initialize(request, code, state)
       @request = request
       @code = code
