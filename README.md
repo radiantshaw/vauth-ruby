@@ -1,8 +1,10 @@
 # Vauth
 
-TODO: Delete this and the text below, and describe your gem
+> [!WARNING]
+> Do not use this in production. This gem is still in the pre-release phase. The API might change without any notice.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/vauth`. To experiment with that code, run `bin/console` for an interactive prompt.
+A collection of Ruby objects that can be stitched together to create an OAuth 2.0 flow. Currently only supports the
+Authorization Code Grant flow.
 
 ## Installation
 
@@ -22,7 +24,46 @@ gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
 
 ## Usage
 
-TODO: Write usage instructions here
+Create a Client:
+
+```rb
+client = ::Vauth::Client.new(
+  "client-id-from-oauth2-provider",
+  "client-secret-from-oauth2-provider",
+  "https://oauth2-provider.com/authorization-uri",
+  "https://oauth2-provider.com/token-uri",
+)
+```
+
+Pass it to create an Authorization Request:
+
+```rb
+request = ::Vauth::AuthorizationRequest.new(client)
+```
+
+Store the request state via `request.state` to a secure storage, then redirect the Resource Owner (user) via
+`request.url` to authorize the application.
+
+When the Resource Owner gets redirected back, recreate the Authorization Request from the stored state:
+
+```rb
+request = ::Vauth::AuthorizationRequest.new(client, stored_state)
+```
+
+Then you should be able to get the Authorization Code Grant with the re-created request, the received code, and the
+received state:
+
+```rb
+grant = ::Vauth::AuthorizationCodeGrant.new(request, code, received_state)
+```
+
+The grant will give you the ID Token:
+
+```rb
+token = grant.identity_token
+```
+
+The ID Token will give you the issuer via `token.issuer`, and the subject via `token.subject`.
 
 ## Development
 
@@ -32,7 +73,7 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/vauth. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/[USERNAME]/vauth/blob/master/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/radiantshaw/vauth-ruby. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/radiantshaw/vauth-ruby/blob/master/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -40,4 +81,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the Vauth project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/[USERNAME]/vauth/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in the Vauth project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/radiantshaw/vauth-ruby/blob/master/CODE_OF_CONDUCT.md).
