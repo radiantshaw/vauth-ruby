@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-require_relative "vauth/version"
+require "zeitwerk"
+
+Zeitwerk::Loader.for_gem.setup
 
 module Vauth
-  class Error < StandardError; end
-  # Your code goes here...
+  class StateMismatchError < StandardError; end
 end

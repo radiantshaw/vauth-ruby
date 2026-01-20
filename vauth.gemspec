@@ -8,17 +8,19 @@ Gem::Specification.new do |spec|
   spec.authors = ["Nipun Paradkar"]
   spec.email = ["nipunparadkar123@gmail.com"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
-  spec.homepage = "TODO: Put your gem's website or public repo URL here."
+  spec.summary = "Collection of objects to make OAuth 2.0 flows possible and mockable."
+  spec.description = <<~TEXT
+    Contains a bunch of objects modled after the concepts from the OAuth 2.0 spec that can be stitched together to
+    create an OAuth 2.0 flow that you want. This currently only supports the Authorization Code Grant as that's the
+    only flow that I need for myself. But it will for sure include other flows in the future to make it a complete
+    OAuth 2.0 end-to-end system.
+  TEXT
+  spec.homepage = "https://github.com/radiantshaw/vauth-ruby"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1.0"
 
-  spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
-
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "TODO: Put your gem's public repo URL here."
-  spec.metadata["changelog_uri"] = "TODO: Put your gem's CHANGELOG.md URL here."
+  spec.metadata["source_code_uri"] = spec.homepage
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
@@ -33,8 +35,8 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  # Uncomment to register a new dependency of your gem
-  # spec.add_dependency "example-gem", "~> 1.0"
+  spec.add_dependency "jwt", "~> 3.1", ">= 3.1.2"
+  spec.add_dependency "zeitwerk", "~> 2.7", ">= 2.7.4"
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://bundler.io/guides/creating_gem.html
