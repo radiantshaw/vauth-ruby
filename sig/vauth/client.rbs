@@ -1,0 +1,13 @@
+module Vauth
+  class Client < ::Struct[untyped]
+    def id: -> ::String
+
+    def secret: -> ::String
+
+    def authorization_uri: -> ::URI::Generic
+
+    def token_uri: -> ::URI::Generic
+
+    def []: (::Symbol) -> untyped
+  end
+end

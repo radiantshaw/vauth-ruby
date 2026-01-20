@@ -9,4 +9,11 @@ require "rubocop/rake_task"
 
 RuboCop::RakeTask.new
 
-task default: %i[test rubocop]
+require "steep/rake_task"
+
+Steep::RakeTask.new do |t|
+  t.check.severity_level = :warning
+  t.watch.verbose
+end
+
+task default: %i[test rubocop steep]

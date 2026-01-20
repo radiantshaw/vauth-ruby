@@ -3,7 +3,7 @@
 require "uri"
 
 module Vauth
-  Client = Struct.new(:id, :secret, :authorization_uri, :token_uri) do
+  class Client < Struct.new(:id, :secret, :authorization_uri, :token_uri)
     def authorization_uri
       URI(self[:authorization_uri])
     end

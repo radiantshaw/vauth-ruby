@@ -1,0 +1,15 @@
+module Vauth
+  class AuthorizationRequest
+    def initialize: (Client client, ::String state) -> void
+
+    attr_reader client: Client
+
+    def url: (redirect_to: ::String) -> ::String
+
+    def state: -> ::String
+
+    private
+
+    def authorization_uri: -> ::URI::Generic
+  end
+end

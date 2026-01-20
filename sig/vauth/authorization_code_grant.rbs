@@ -1,0 +1,18 @@
+module Vauth
+  class AuthorizationCodeGrant
+    def initialize: (AuthorizationRequest request, ::String code, ::String state) -> void
+
+    def identity_token: -> IdentityToken
+
+    private
+
+    attr_reader request: AuthorizationRequest
+    attr_reader code: ::String
+
+    def client: -> Client
+
+    def parsed_response: -> ::Hash[::String, ::String]
+
+    def verify_state!: (::String sent, ::String received) -> void
+  end
+end

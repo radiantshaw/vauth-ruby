@@ -1,0 +1,13 @@
+module Vauth
+  class IdentityToken
+    def initialize: (::String jwt_id_token) -> void
+
+    def issuer: -> ::String
+
+    def subject: -> ::String
+
+    private
+
+    attr_reader jwt_id_token: ::String
+  end
+end

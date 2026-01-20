@@ -38,6 +38,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "jwt", "~> 3.1", ">= 3.1.2"
   spec.add_dependency "zeitwerk", "~> 2.7", ">= 2.7.4"
 
+  spec.add_development_dependency "steep", "~> 1.10"
+
   # For more information and examples about making a new gem, check out our
   # guide at: https://bundler.io/guides/creating_gem.html
 end
